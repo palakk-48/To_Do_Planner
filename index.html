@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Kawaii Daily Planner</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="planner">
+      <h1>Daily Planner</h1>
+
+      <!-- Bunny Decorations -->
+      <img src="images/bunny.png" class="bunny bunny1" alt="" />
+      <img src="images/bunny.png" class="bunny bunny2" alt="" />
+      <img src="images/bunny.png" class="bunny bunny3" alt="" />
+      <img src="images/bunny.png" class="bunny bunny4" alt="" />
+
+      <!-- Stars -->
+      <div class="star s1">✦</div>
+      <div class="star s2">✦</div>
+      <div class="star s3">✦</div>
+
+      <!-- To Do -->
+      <div class="card todo">
+        <h2>To Do List</h2>
+
+        <ul>
+          <li><input type="checkbox" /> Web Dev</li>
+          <li><input type="checkbox" /> Study Maths</li>
+          <li><input type="checkbox" /> Drink Water</li>
+          <li><input type="checkbox" /> Workout</li>
+          <li><input type="checkbox" /> Read Book</li>
+        </ul>
+      </div>
+
+      <!-- Goals -->
+      <div class="card goals">
+        <h2>Goals</h2>
+
+        <ul>
+          <li>✨ Do Projects</li>
+          <li>✨ Learn Front-End Development</li>
+          <li>✨ Complete Research</li>
+        </ul>
+      </div>
+
+      <!-- Reminder -->
+      <div class="card reminder">
+        <h2>Reminder</h2>
+
+        <textarea
+          id="reminder"
+          placeholder="Write your reminders here..."
+        ></textarea>
+      </div>
+
+      <!-- Notes -->
+      <div class="card notes">
+        <h2>Notes</h2>
+
+        <textarea id="notes" placeholder="Write your notes here..."></textarea>
+        <button class="save-btn" onclick="saveData()">💾 Save Planner</button>
+
+        <div class="days">
+          <span>S</span>
+          <span>M</span>
+          <span>T</span>
+          <span>W</span>
+          <span>T</span>
+          <span>F</span>
+          <span>S</span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Load saved data when page opens
+      window.onload = function () {
+        document.getElementById("notes").value =
+          localStorage.getItem("notes") || "";
+
+        document.getElementById("reminder").value =
+          localStorage.getItem("reminder") || "";
+      };
+
+      // Save data
+      function saveData() {
+        localStorage.setItem("notes", document.getElementById("notes").value);
+
+        localStorage.setItem(
+          "reminder",
+          document.getElementById("reminder").value,
+        );
+
+        alert("Planner Saved! 🌸");
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,361 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Patrick Hand", cursive;
+
+  min-height: 100vh;
+
+  background: repeating-linear-gradient(
+    90deg,
+    #fff8fb 0px,
+    #fff8fb 70px,
+    #fdeaf1 70px,
+    #fdeaf1 140px
+  );
+
+  padding: 30px;
+}
+
+/* MAIN GRID */
+
+.planner {
+  max-width: 1400px;
+  margin: auto;
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr 1fr;
+
+  grid-template-areas:
+    "title title title"
+    "todo goals reminder"
+    "todo notes notes";
+
+  gap: 25px;
+
+  position: relative;
+}
+
+/* TITLE */
+
+h1 {
+  grid-area: title;
+
+  text-align: center;
+
+  font-size: clamp(3rem, 6vw, 5rem);
+
+  color: #ff8fb6;
+
+  text-shadow: 4px 4px #ffd5e5;
+
+  margin-bottom: 10px;
+}
+
+/* CARDS */
+
+.card {
+  background: #f9ebef;
+
+  border: 8px solid #f7b6cf;
+
+  border-radius: 35px;
+
+  padding: 25px;
+
+  box-shadow: 8px 8px 0px #f6c5d8;
+
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card h2 {
+  text-align: center;
+
+  color: #8b6670;
+
+  font-size: 2rem;
+
+  margin-bottom: 20px;
+}
+
+/* GRID AREAS */
+
+.todo {
+  grid-area: todo;
+  min-height: 600px;
+}
+
+.goals {
+  grid-area: goals;
+  min-height: 280px;
+}
+
+.reminder {
+  grid-area: reminder;
+  min-height: 280px;
+}
+
+.notes {
+  grid-area: notes;
+  min-height: 320px;
+}
+
+/* LISTS */
+
+ul {
+  list-style: none;
+}
+
+li {
+  margin: 15px 0;
+
+  font-size: 1.4rem;
+
+  color: #7a6068;
+}
+
+input[type="checkbox"] {
+  margin-right: 10px;
+}
+
+/* TEXT AREA */
+
+textarea {
+  width: 100%;
+
+  height: 180px;
+
+  border: none;
+
+  outline: none;
+
+  background: #fff;
+
+  border-radius: 20px;
+
+  padding: 15px;
+
+  resize: none;
+
+  font-size: 1rem;
+
+  color: #666;
+}
+
+/* DAYS */
+
+.days {
+  display: flex;
+
+  justify-content: center;
+
+  gap: 10px;
+
+  margin-top: 20px;
+}
+
+.days span {
+  width: 40px;
+  height: 40px;
+
+  background: #ffc8da;
+
+  border-radius: 12px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  color: #6b4f58;
+  font-weight: bold;
+}
+
+/* BUNNIES */
+
+.bunny {
+  position: absolute;
+
+  z-index: 5;
+
+  width: 140px;
+
+  animation: float 4s infinite ease-in-out;
+}
+
+.bunny1 {
+  left: -20px;
+  top: 100px;
+}
+
+.bunny2 {
+  top: 250px;
+  left: 48%;
+  transform: translateX(-50%);
+}
+
+.bunny3 {
+  right: -20px;
+  top: 100px;
+}
+
+.bunny4 {
+  left: 35%;
+  bottom: -30px;
+}
+
+/* STARS */
+
+.star {
+  position: absolute;
+
+  color: #ff89b2;
+
+  font-size: 70px;
+
+  animation: twinkle 2s infinite;
+}
+
+.s1 {
+  left: 32%;
+  top: 140px;
+}
+
+.s2 {
+  left: 35%;
+  top: 90px;
+}
+
+.s3 {
+  left: 38%;
+  top: 180px;
+}
+
+/* ANIMATIONS */
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes twinkle {
+  50% {
+    opacity: 0.4;
+    transform: scale(0.9);
+  }
+}
+
+/* TABLET */
+
+@media (max-width: 992px) {
+  .planner {
+    grid-template-columns: 1fr 1fr;
+
+    grid-template-areas:
+      "title title"
+      "todo todo"
+      "goals reminder"
+      "notes notes";
+  }
+
+  .todo {
+    min-height: 400px;
+  }
+
+  .bunny {
+    width: 100px;
+  }
+
+  .star {
+    font-size: 50px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  body {
+    padding: 15px;
+  }
+
+  .planner {
+    grid-template-columns: 1fr;
+
+    grid-template-areas:
+      "title"
+      "todo"
+      "goals"
+      "reminder"
+      "notes";
+  }
+
+  .todo,
+  .goals,
+  .reminder,
+  .notes {
+    min-height: auto;
+  }
+
+  h1 {
+    font-size: 3rem;
+  }
+
+  .card h2 {
+    font-size: 1.7rem;
+  }
+
+  .bunny {
+    width: 70px;
+    opacity: 0.8;
+  }
+
+  .star {
+    display: none;
+  }
+
+  .days span {
+    width: 35px;
+    height: 35px;
+  }
+}
+
+.save-btn {
+  display: block;
+
+  margin: 20px auto 0;
+
+  padding: 12px 25px;
+
+  border: none;
+
+  border-radius: 20px;
+
+  background: #ffb6d1;
+
+  color: #fff;
+
+  font-size: 1rem;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.save-btn:hover {
+  background: #ff8fb6;
+
+  transform: translateY(-2px);
+}
