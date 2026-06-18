@@ -359,3 +359,53 @@ textarea {
 
   transform: translateY(-2px);
 }
+/* Schedule */
+
+.schedule table{
+    width:100%;
+}
+
+.schedule td{
+    padding:6px;
+}
+
+.schedule input{
+    width:100%;
+    padding:6px;
+    border-radius:8px;
+    border:1px solid #f7b6d2;
+}
+
+/* Water Tracker */
+
+.water label{
+    display:block;
+    margin:8px 0;
+}
+
+/* Mood */
+
+.emoji{
+    font-size:30px;
+    display:flex;
+    justify-content:space-around;
+    margin-top:15px;
+    cursor:pointer;
+}
+
+.emoji span:hover,
+.emoji:hover{
+    transform:scale(1.1);
+}
+
+/* Make planner fit more cards */
+
+.planner{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+}
+
+.card{
+    min-height:250px;
+}
